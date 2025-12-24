@@ -1,0 +1,365 @@
+{
+	"info": {
+		"_postman_id": "bbb0ed14-2900-43cf-8c27-23b33a0707af",
+		"name": "API Đơn thuốc Quốc gia (Official)",
+		"description": "Collection mô phỏng tài liệu tích hợp API Đơn thuốc Quốc gia.\nBase URL: https://api.donthuocquocgia.vn",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43165082",
+		"_collection_link": "https://medigo-api.postman.co/workspace/Medigo-API-Workspace~2e2132ea-7098-41a9-a78b-d348cda2cae7/collection/43165082-bbb0ed14-2900-43cf-8c27-23b33a0707af?action=share&source=collection_link&creator=43165082"
+	},
+	"item": [
+		{
+			"name": "1. Cơ sở Khám chữa bệnh (Quản trị)",
+			"item": [
+				{
+					"name": "Đăng nhập CSKCB (Lấy Token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.token) {",
+									"    pm.environment.set(\"facility_token\", jsonData.token);",
+									"    console.log(\"Facility Token set successfully\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ma_lien_thong_co_so_kham_chua_benh\": \"{{facility_code}}\",\n    \"password\": \"{{facility_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/dang-nhap-co-so-kham-chua-benh",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"dang-nhap-co-so-kham-chua-benh"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Thêm Bác sĩ vào Cơ sở",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{facility_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ma_lien_thong_bac_si\": \"BS000123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/them-bac-si",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"them-bac-si"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Xóa Bác sĩ khỏi Cơ sở",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{facility_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ma_lien_thong_bac_si\": \"BS000123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/xoa-bac-si",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"xoa-bac-si"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Bác sĩ (Kê đơn)",
+			"item": [
+				{
+					"name": "Đăng nhập Bác sĩ",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.token) {",
+									"    pm.environment.set(\"doctor_token\", jsonData.token);",
+									"    console.log(\"Doctor Token set successfully\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ma_lien_thong_bac_si\": \"{{doctor_code}}\",\n    \"ma_lien_thong_co_so_kham_chua_benh\": \"{{facility_code}}\",\n    \"password\": \"{{doctor_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/dang-nhap-bac-si",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"dang-nhap-bac-si"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Gửi Đơn thuốc",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{doctor_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"loai_don_thuoc\": \"c\",\n    \"ma_don_thuoc\": \"79CULTEST002-c\",\n    \"ho_ten_benh_nhan\": \"Nguyễn Văn A\",\n    // \"ma_dinh_danh_y_te\": \"ID123456\",\n    \"ma_dinh_danh_cong_dan\": \"001090000001\",\n    \"ngay_sinh_benh_nhan\": \"01/01/1990\",\n    \"can_nang\": 65,\n    \"gioi_tinh\": 2,\n    \"ma_so_the_bao_hiem_y_te\": \"DN4010123456789\",\n    \"thong_tin_nguoi_giam_ho\": \"\",\n    \"dia_chi\": \"Hà Nội\",\n    \"chan_doan\": [\n        {\n            \"ma_chan_doan\": \"J00\",\n            \"ten_chan_doan\": \"Viêm mũi họng cấp\",\n            \"ket_luan\": \"Viêm họng do virus\"\n        }\n    ],\n    \"luu_y\": \"Kiêng đồ lạnh\",\n    \"hinh_thuc_dieu_tri\": 1,\n    \"thong_tin_don_thuoc\": [\n        {\n            \"ma_thuoc\": \"VD-12345-18\",\n            \"biet_duoc\": \"Paracetamol\",\n            \"ten_thuoc\": \"Panadol Extra\",\n            \"don_vi_tinh\": \"Viên\",\n            \"so_luong\": 10,\n            \"cach_dung\": \"Uống 1 viên khi sốt > 38.5 độ\"\n        }\n    ],\n    \"loi_dan\": \"Tái khám sau 3 ngày\",\n    \"so_dien_thoai_nguoi_kham_benh\": \"0987654321\",\n    \"ngay_tai_kham\": 3,\n    \"ngay_gio_ke_don\": \"2025-12-10 10:00:00\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/gui-don-thuoc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"gui-don-thuoc"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Nhà thuốc (Phần mềm bán)",
+			"item": [
+				{
+					"name": "Lấy thông tin Đơn thuốc",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "app-name",
+								"value": "{{app_name}}",
+								"type": "text"
+							},
+							{
+								"key": "app-key",
+								"value": "{{app_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/thong-tin-don-thuoc/:ma_don_thuoc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"thong-tin-don-thuoc",
+								":ma_don_thuoc"
+							],
+							"variable": [
+								{
+									"key": "ma_don_thuoc",
+									"value": "12345ABCDEFG-c",
+									"description": "Mã đơn thuốc cần lấy"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cập nhật Đơn đã bán (Thanh toán)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "app-name",
+								"value": "{{app_name}}",
+								"type": "text"
+							},
+							{
+								"key": "app-key",
+								"value": "{{app_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"ma_don_thuoc\": \"12345ABCDEFG-c\",\n    \"thong_tin_thuoc\": [\n        {\n            \"ma_thuoc_da_ke_don\": \"VD-12345-18\",\n            \"ma_thuoc\": \"VD-12345-18\",\n            \"biet_duoc\": \"Paracetamol\",\n            \"ten_thuoc\": \"Panadol Extra\",\n            \"don_vi_tinh\": \"Viên\",\n            \"so_luong\": 10,\n            \"so_luong_ban\": 10,\n            \"cach_dung\": \"Uống 1 viên khi sốt > 38.5 độ\"\n        }\n    ],\n    \"ma_dinh_danh_co_so_cung_ung_thuoc\": \"NT001\",\n    \"ten_co_so_cung_ung_thuoc\": \"Nhà thuốc A\",\n    \"so_dien_thoai_co_so_cung_ung_thuoc\": \"02412345678\",\n    \"dia_chi_co_so_cung_ung_thuoc\": \"Số 1, Đường A, Hà Nội\",\n    \"ma_hoa_don\": \"HD0001\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/cap-nhat-don-thuoc",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"cap-nhat-don-thuoc"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://api.donthuocquocgia.vn"
+		},
+		{
+			"key": "facility_code",
+			"value": ""
+		},
+		{
+			"key": "facility_password",
+			"value": ""
+		},
+		{
+			"key": "doctor_code",
+			"value": ""
+		},
+		{
+			"key": "doctor_password",
+			"value": ""
+		},
+		{
+			"key": "app_name",
+			"value": "YOUR_APP_NAME"
+		},
+		{
+			"key": "app_key",
+			"value": "YOUR_APP_KEY"
+		},
+		{
+			"key": "facility_token",
+			"value": ""
+		},
+		{
+			"key": "doctor_token",
+			"value": ""
+		}
+	]
+}
